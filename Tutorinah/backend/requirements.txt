@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+SQLAlchemy>=2.0,<2.1
+aiofiles
+psycopg2-binary
+python-dotenv
+python-jose[cryptography]
+passlib[bcrypt]
+httpx
+email-validator

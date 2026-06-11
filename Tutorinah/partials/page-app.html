@@ -1,0 +1,199 @@
+<div id="page-app" class="page" style="flex-direction:row;min-height:100vh;">
+  <aside class="sidebar">
+    <div class="sidebar-top">
+      <div class="logo font-display" style="padding:8px 12px;margin-bottom:0;cursor:pointer" onclick="showPage('page-landing')">
+        <div class="logo-dot"></div>Tutorinah
+      </div>
+      <button class="mobile-sidebar-close" type="button" onclick="closeSidebar()">✕</button>
+    </div>
+    <nav>
+      <div class="nav-item active" data-tab="home" onclick="switchTab('home',this)"><span class="nav-icon material-symbols-outlined">home</span>Home</div>
+      <div class="nav-item" data-tab="explore" onclick="switchTab('explore',this)"><span class="nav-icon material-symbols-outlined">travel_explore</span>Explore</div>
+      <div class="nav-item" data-tab="search" onclick="switchTab('search',this)"><span class="nav-icon material-symbols-outlined">search</span>Search</div>
+      <div class="nav-item" data-tab="create" onclick="openModal('modal-create')"><span class="nav-icon material-symbols-outlined">edit</span>Buat Post</div>
+      <div class="nav-item" data-tab="notifications" onclick="switchTab('notifications',this)"><span class="nav-icon material-symbols-outlined">notifications</span>Notifikasi</div>
+      <div class="nav-item" data-tab="profile" onclick="switchTab('profile',this)"><span class="nav-icon material-symbols-outlined">person</span>Profil</div>
+      <div class="nav-item" data-tab="settings" onclick="switchTab('settings',this)"><span class="nav-icon material-symbols-outlined">settings</span>Pengaturan</div>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="sidebar-user" onclick="switchTab('profile',null)">
+        <div class="avatar" style="width:36px;height:36px;font-size:14px">?</div>
+        <div>
+          <div class="sidebar-user-name">Pengguna Baru</div>
+          <div class="sidebar-user-handle">@pengguna</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+  <div class="sidebar-overlay" onclick="closeSidebar()"></div>
+
+  <main class="main-content">
+    <div id="tab-home">
+      <div class="content-header">
+        <button class="mobile-menu-btn" type="button" onclick="toggleSidebar()">☰</button>
+        <h2>Home</h2>
+        <div class="home-switch-group">
+          <button class="home-switch-btn active" type="button">Untukmu</button>
+          <button class="home-switch-btn" type="button">Following</button>
+        </div>
+      </div>
+      <div id="feed-posts">
+        <div class="empty-state">
+          <div class="empty-icon">🏗️</div>
+          <div class="empty-title">Belum ada postingan</div>
+          <div class="empty-sub">Bangunan masih sepi. Jadilah yang pertama berbagi!</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-post-detail" style="display:none">
+      <div class="content-header">
+        <button class="mobile-menu-btn" type="button" onclick="toggleSidebar()">☰</button>
+        <button class="btn btn-ghost btn-sm" onclick="closePostDetail()">← Kembali</button>
+        <h2>Post</h2>
+      </div>
+      <div id="post-detail-container"></div>
+    </div>
+
+    <div id="tab-explore" style="display:none">
+      <div class="content-header"><button class="mobile-menu-btn" type="button" onclick="toggleSidebar()">☰</button><h2>Explore</h2></div>
+      <div class="tabs">
+        <div class="tab active" onclick="switchExplore('trending',this)">Trending</div>
+        <div class="tab" onclick="switchExplore('resource',this)">Resource</div>
+        <div class="tab" onclick="switchExplore('showcase',this)">Showcase</div>
+        <div class="tab" onclick="switchExplore('commission',this)">Commission</div>
+      </div>
+      <div id="explore-content">
+        <div class="empty-state">
+          <div class="empty-icon">🔍</div>
+          <div class="empty-title">Belum ada konten</div>
+          <div class="empty-sub">Jelajahi nanti setelah ada yang berbagi</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-search" style="display:none">
+      <div class="content-header">
+        <button class="mobile-menu-btn" type="button" onclick="toggleSidebar()">☰</button>
+        <h2>Search</h2>
+      </div>
+      <div class="search-bar-wrap">
+        <div class="search-bar">
+          <span class="search-icon">🔍</span>
+          <input type="text" placeholder="Cari user, skill, atau post..." oninput="handleSearch(this.value)">
+        </div>
+      </div>
+      <div id="search-results"></div>
+    </div>
+
+    <div id="tab-notifications" style="display:none">
+      <div class="content-header"><button class="mobile-menu-btn" type="button" onclick="toggleSidebar()">☰</button><h2>Notifikasi</h2><button class="btn btn-ghost btn-sm" style="margin-left:auto" onclick="markAllRead()">Tandai semua dibaca</button></div>
+      <div id="notif-list">
+        <div class="empty-state">
+          <div class="empty-icon">🔔</div>
+          <div class="empty-title">Belum ada notifikasi</div>
+          <div class="empty-sub">Saat ada aktivitas, akan muncul di sini</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-profile" style="display:none">
+      <div class="content-header"><button class="mobile-menu-btn" type="button" onclick="toggleSidebar()">☰</button><h2>Profil</h2></div>
+      <div class="profile-banner"><div class="profile-banner-pattern"></div></div>
+      <div class="profile-info">
+        <div class="profile-avatar-wrap">
+          <div class="avatar profile-avatar">?</div>
+          <div style="display:flex;gap:8px">
+            <button class="btn btn-ghost btn-sm" onclick="openProfileEditor()">Edit Profil</button>
+          </div>
+        </div>
+        <div class="profile-name font-display">Pengguna Baru</div>
+        <div class="profile-handle">@pengguna</div>
+        <div class="profile-bio"></div>
+        <div class="profile-stats">
+          <div class="profile-stat"><strong>0</strong> Post</div>
+          <div class="profile-stat"><strong>0</strong> Followers</div>
+          <div class="profile-stat"><strong>0</strong> Following</div>
+        </div>
+        <div class="profile-skills"></div>
+      </div>
+      <div class="tabs">
+        <div class="tab active" onclick="switchProfileTab('posts',this)">Posts</div>
+        <div class="tab" onclick="switchProfileTab('portfolio',this)">Portfolio</div>
+        <div class="tab" onclick="switchProfileTab('about',this)">About</div>
+      </div>
+      <div id="profile-tab-content">
+        <div class="empty-state">
+          <div class="empty-icon">📝</div>
+          <div class="empty-title">Belum ada postingan</div>
+          <div class="empty-sub">Posting karya atau ilmu pertamamu</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-settings" style="display:none">
+      <div class="content-header"><button class="mobile-menu-btn" type="button" onclick="toggleSidebar()">☰</button><h2>Pengaturan</h2></div>
+      <div class="settings-section">
+        <div class="settings-section-title">Akun</div>
+        <div class="settings-item">
+          <div><div class="settings-item-label">Email</div><div class="settings-item-desc">belum diisi</div></div>
+          <button class="btn btn-ghost btn-sm" onclick="toast('Edit email')">Ubah</button>
+        </div>
+        <div class="settings-item">
+          <div><div class="settings-item-label">Password</div><div class="settings-item-desc">Belum diatur</div></div>
+          <button class="btn btn-ghost btn-sm" onclick="toast('Ganti password')">Ubah</button>
+        </div>
+        <div class="settings-item">
+          <div><div class="settings-item-label">Username</div><div class="settings-item-desc">@pengguna</div></div>
+          <button class="btn btn-ghost btn-sm" onclick="toast('Edit username')">Ubah</button>
+        </div>
+      </div>
+      <div class="settings-section">
+        <div class="settings-section-title">Privasi & Notifikasi</div>
+        <div class="settings-item">
+          <div><div class="settings-item-label">Akun Publik</div><div class="settings-item-desc">Siapa saja bisa melihat profilmu</div></div>
+          <button class="toggle on" onclick="this.classList.toggle('on')"></button>
+        </div>
+        <div class="settings-item">
+          <div><div class="settings-item-label">Notifikasi Like</div><div class="settings-item-desc">Beritahu saat ada yang menyukai postmu</div></div>
+          <button class="toggle on" onclick="this.classList.toggle('on')"></button>
+        </div>
+        <div class="settings-item">
+          <div><div class="settings-item-label">Notifikasi Follow</div><div class="settings-item-desc">Beritahu saat ada yang mengikutimu</div></div>
+          <button class="toggle on" onclick="this.classList.toggle('on')"></button>
+        </div>
+        <div class="settings-item">
+          <div><div class="settings-item-label">Notifikasi Komentar</div><div class="settings-item-desc">Beritahu saat ada komentar baru</div></div>
+          <button class="toggle on" onclick="this.classList.toggle('on')"></button>
+        </div>
+        <div class="settings-item">
+          <div><div class="settings-item-label">Email Digest Mingguan</div><div class="settings-item-desc">Ringkasan aktivitas setiap Senin</div></div>
+          <button class="toggle" onclick="this.classList.toggle('on')"></button>
+        </div>
+      </div>
+      <div class="settings-section">
+        <div class="settings-section-title">Tampilan</div>
+        <div class="settings-item" style="display:block;padding:12px 0;border-bottom:1px solid var(--border)">
+          <div style="font-size:14px;font-weight:500;margin-bottom:12px">Pilih Tema</div>
+          <div class="theme-selector">
+            <div class="theme-radio selected" id="theme-dark">
+              <input type="radio" name="theme" value="dark" id="radio-dark" checked onchange="switchTheme('dark')">
+              <label for="radio-dark" style="cursor:pointer;margin:0;color:var(--text1)">🌙 Mode Gelap</label>
+            </div>
+            <div class="theme-radio" id="theme-light">
+              <input type="radio" name="theme" value="light" id="radio-light" onchange="switchTheme('light')">
+              <label for="radio-light" style="cursor:pointer;margin:0;color:var(--text1)">☀️ Mode Terang</label>
+            </div>
+          </div>
+        </div>
+        <div class="settings-item">
+          <div><div class="settings-item-label">Bahasa</div><div class="settings-item-desc">Indonesia</div></div>
+          <button class="btn btn-ghost btn-sm">Ubah</button>
+        </div>
+      </div>
+      <div class="settings-section">
+        <button class="btn btn-ghost" style="color:var(--coral);border-color:rgba(255,107,107,0.3)" onclick="showPage('page-landing')">⚠️ Keluar dari Akun</button>
+      </div>
+    </div>
+  </main>
+</div>

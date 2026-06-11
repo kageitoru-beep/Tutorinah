@@ -1,0 +1,39 @@
+<div id="page-onboarding" class="page" style="flex-direction:column;min-height:100vh;background:var(--bg);align-items:center;justify-content:center;padding:20px;">
+  <div class="onboard-box">
+    <div class="onboard-steps">
+      <div class="step-dot done"></div><div class="step-dot done"></div><div class="step-dot"></div>
+    </div>
+    <h2 class="auth-title" style="margin-bottom:4px">Lengkapi profilmu 👋</h2>
+    <p class="auth-sub" style="margin-bottom:24px">Biar orang lebih mudah mengenalmu</p>
+
+    <div style="display:flex;align-items:center;gap:16px;margin-bottom:20px">
+      <div>
+        <div class="avatar-upload" id="av-upload" onclick="toast('Fitur upload foto aktif')">📷</div>
+        <div style="font-size:11px;color:var(--text3);text-align:center;margin-top:4px">Foto Profil</div>
+      </div>
+      <div style="flex:1">
+        <div class="form-group" style="margin-bottom:10px"><label>Nama Lengkap</label><input id="onboard-name-input" type="text" value="" placeholder="Nama lengkap"></div>
+        <div class="form-group" style="margin-bottom:0"><label>Username</label><input id="onboard-handle-input" type="text" value="" placeholder="username"></div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Status</label>
+      <select id="onboard-status-select">
+        <option>Pelajar</option><option>Mahasiswa</option><option>Guru</option>
+        <option>Freelancer</option><option>Profesional</option><option>Umum</option>
+      </select>
+    </div>
+    <div class="form-group"><label>Sekolah / Kampus / Perusahaan (opsional)</label><input id="onboard-company-input" type="text" placeholder=""></div>
+    <div class="form-group"><label>Bio</label><textarea id="onboard-bio-input" rows="2" placeholder="Ceritakan sedikit tentang dirimu..."></textarea></div>
+    <div class="form-group">
+      <label>Skills (tekan Enter untuk tambah)</label>
+      <div class="skills-input-wrap">
+        <input type="text" id="onboard-skill-input" placeholder="Contoh: Figma, React, Ilustrasi..." onkeydown="handleOnboardSkillInput(event)">
+        <button class="btn btn-primary btn-sm" onclick="addOnboardSkill()">+</button>
+      </div>
+      <div class="skill-tags" id="onboard-skill-tags"></div>
+    </div>
+    <button class="btn btn-primary" style="width:100%;justify-content:center;padding:12px;margin-top:8px" onclick="submitOnboarding()">Mulai Jelajahi Tutorinah 🚀</button>
+  </div>
+</div>

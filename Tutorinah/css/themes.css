@@ -1,0 +1,73 @@
+html.light-theme {
+  --bg: #ffffff;
+  --bg2: #f8f9fa;
+  --bg3: #f0f1f3;
+  --bg4: #e8e9eb;
+  --border: #e0e1e3;
+  --border2: #d8d9db;
+  --text1: #1a1b1d;
+  --text2: #555762;
+  --text3: #888e99;
+  --accent: #7c6cfc;
+  --accent2: #5b4de8;
+  --accent-soft: rgba(124,108,252,0.12);
+  --accent-glow: rgba(124,108,252,0.25);
+  --teal: #2dd9b0;
+  --teal-soft: rgba(45,217,176,0.1);
+  --coral: #ff6b6b;
+  --amber: #ffc96b;
+  --green: #4ade80;
+}
+
+html.light-theme body {
+  background: var(--bg);
+}
+
+html.light-theme .auth-box,
+html.light-theme .onboard-box,
+html.light-theme .feat-card,
+html.light-theme .card,
+html.light-theme .sidebar,
+html.light-theme .modal,
+html.light-theme .right-widget,
+html.light-theme .post-card,
+html.light-theme .create-post-box,
+html.light-theme .profile-banner,
+html.light-theme .profile-info {
+  background: var(--bg2);
+  border-color: var(--border);
+}
+
+html.light-theme .hero-eyebrow {
+  background: rgba(124,108,252,0.1);
+  border-color: rgba(124,108,252,0.2);
+}
+
+html.light-theme .btn-ghost {
+  color: var(--text2);
+  border-color: var(--border);
+}
+
+html.light-theme .btn-ghost:hover {
+  background: var(--bg3);
+}
+
+html.light-theme .content-header {
+  background: rgba(255,255,255,0.9);
+}
+
+html.light-theme .search-bar-wrap,
+html.light-theme .search-bar {
+  background: var(--bg3);
+}
+
+html.light-theme .create-post-placeholder,
+html.light-theme .post-type-btn,
+html.light-theme .type-pill,
+html.light-theme .theme-radio {
+  background: var(--bg3);
+}
+
+html.light-theme .empty-state {
+  color: var(--text2);
+}

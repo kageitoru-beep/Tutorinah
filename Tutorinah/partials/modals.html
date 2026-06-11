@@ -1,0 +1,171 @@
+<div class="toast" id="toast"></div>
+
+<div class="modal-overlay" id="modal-create">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Buat Post Baru</h3>
+      <button class="modal-close" onclick="closeModal('modal-create')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div style="margin-bottom:14px">
+        <label style="margin-bottom:8px">Tipe Post</label>
+        <select id="post-type-select" style="width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--bg3);color:var(--text1);">
+          <option value="">None</option>
+          <option value="Discussion">Discussion</option>
+          <option value="Resource">Resource</option>
+          <option value="Showcase">Showcase</option>
+          <option value="Open Commission">Open Commission</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Judul (opsional)</label>
+        <input type="text" id="post-title-input" placeholder="Judul post" style="font-size:13px">
+      </div>
+      <div class="form-group">
+        <label>Caption</label>
+        <textarea id="post-caption" rows="4" placeholder="Tulis caption di sini. Sertakan #tag jika ingin otomatis dibuat."></textarea>
+      </div>
+      <div class="form-group">
+        <label>Media (opsional)</label>
+        <div class="file-dropzone" id="post-dropzone" onclick="document.getElementById('post-media-input').click()" ondrop="handleDrop(event)" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)">
+          <div class="dropzone-content">
+            <div>Tarik dan letakkan file di sini, atau ketuk untuk pilih</div>
+            <div style="font-size:12px;color:var(--text3);margin-top:6px">Gambar, video, atau dokumen</div>
+          </div>
+        </div>
+        <input type="file" id="post-media-input" accept="image/*,video/*,application/pdf" multiple style="display:none" onchange="handleMediaBrowse(event)">
+        <div class="dropzone-files" id="dropzone-files"></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <span style="font-size:12px;color:var(--text3)">Postingan akan terlihat oleh semua orang</span>
+      <button class="btn btn-primary" onclick="submitPost()">Posting</button>
+    </div>
+  </div>
+</div>
+
+<div id="share-popup" class="share-popup" style="display:none;" onclick="if (event.target.id === 'share-popup') closeSharePopup()">
+  <div class="share-popup-card">
+    <div class="share-popup-title">Bagikan Post</div>
+    <button class="share-popup-action" onclick="copyShareLink()">Salin link</button>
+    <button class="share-popup-close" onclick="closeSharePopup()">Batal</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-portfolio">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Tambah Project Portfolio</h3>
+      <button class="modal-close" onclick="closeModal('modal-portfolio')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label>Thumbnail</label>
+        <div class="avatar-upload" style="width:100%;height:100px;border-radius:var(--radius-sm)">🖼</div>
+      </div>
+      <div class="form-group"><label>Judul Project</label><input type="text" placeholder="Nama project kamu"></div>
+      <div class="form-group"><label>Deskripsi</label><textarea rows="3" placeholder="Ceritakan tentang project ini..."></textarea></div>
+      <div class="form-group"><label>Link (opsional)</label><input type="text" placeholder="https://"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('modal-portfolio')">Batal</button>
+      <button class="btn btn-primary" onclick="submitPortfolio()">Simpan</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-edit-profile">
+  <div class="modal modal-window">
+    <div class="modal-header">
+      <h3>Edit Profil</h3>
+      <button class="modal-close" onclick="closeModal('modal-edit-profile')">✕</button>
+    </div>
+    <div class="modal-body modal-window-body">
+      <aside class="modal-window-nav">
+        <div class="modal-window-nav-title">Edit Profil</div>
+        <button class="modal-window-nav-item active" type="button" data-section="basic" onclick="switchProfileEditSection('basic', this)">Informasi Dasar</button>
+        <button class="modal-window-nav-item" type="button" data-section="bio" onclick="switchProfileEditSection('bio', this)">Bio</button>
+        <button class="modal-window-nav-item" type="button" data-section="skills" onclick="switchProfileEditSection('skills', this)">Kategori</button>
+      </aside>
+      <div class="modal-window-panel">
+        <div class="profile-edit-section active" data-section="basic">
+          <div class="form-group">
+            <label>Nama</label>
+            <input type="text" id="profile-name-input" placeholder="Nama kamu">
+          </div>
+          <div class="form-group">
+            <label>Handle</label>
+            <input type="text" id="profile-handle-input" placeholder="@username">
+          </div>
+          <div class="form-group">
+            <label>Status singkat</label>
+            <select id="profile-status-input">
+              <option value="">Pilih status</option>
+              <option value="Pelajar">Pelajar</option>
+              <option value="Mahasiswa">Mahasiswa</option>
+              <option value="Guru/Mentor">Guru/Mentor</option>
+              <option value="Freelancer">Freelancer</option>
+              <option value="Umum">Umum</option>
+            </select>
+            <div class="upload-hint">Status ini akan digunakan sebagai label profil.</div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Instansi</label>
+              <input type="text" id="profile-company-input" placeholder="Opsional">
+            </div>
+            <div class="form-group">
+              <label>Lokasi</label>
+              <input type="text" id="profile-location-input" placeholder="Contoh: Indonesia">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Bergabung</label>
+            <div id="profile-joined-display" style="padding:12px 14px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--bg3);font-size:14px;color:var(--text2)"></div>
+            <div class="upload-hint">Tanggal bergabung otomatis berdasarkan sistem.</div>
+          </div>
+          <div class="form-group">
+            <label>Upload Banner</label>
+            <div class="upload-card upload-card-banner" style="padding:14px;gap:12px;">
+              <label class="upload-preview banner-upload-preview" for="profile-banner-input" id="profile-banner-preview">Klik untuk memilih banner</label>
+              <input type="file" id="profile-banner-input" accept="image/*" onchange="handleProfileBannerUpload(event)">
+              <div class="upload-hint">Maksimum dimensi 1500×500 piksel</div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Upload Profile</label>
+            <div class="upload-card upload-card-avatar" style="padding:14px;gap:12px;align-items:center;">
+              <label class="upload-preview avatar-upload-preview" for="profile-avatar-input" id="profile-avatar-preview">?</label>
+              <input type="file" id="profile-avatar-input" accept="image/*" onchange="handleProfileAvatarUpload(event)">
+              <div class="upload-hint">Lingkaran profil akan tampil lebih besar</div>
+            </div>
+          </div>
+        </div>
+        <div class="profile-edit-section" data-section="bio">
+          <div class="form-group">
+            <label>Bio</label>
+            <textarea id="profile-bio-input" rows="5" placeholder="Ceritakan sedikit tentang dirimu..."></textarea>
+          </div>
+          <div class="form-group">
+            <label>Ringkasan sekarang</label>
+            <div id="profile-current-bio" style="padding:14px 16px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--text2)"></div>
+          </div>
+        </div>
+        <div class="profile-edit-section" data-section="skills">
+          <div class="form-group">
+            <label>Kategori</label>
+            <div class="skill-input-row" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+              <input type="text" id="profile-skill-input" placeholder="Tambah kategori baru" style="flex:1">
+              <button class="btn btn-sm btn-primary" type="button" onclick="addProfileSkill()">Tambah</button>
+            </div>
+          </div>
+          <div id="profile-skill-tags" style="display:flex;flex-wrap:wrap;gap:8px;padding-top:8px"></div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('modal-edit-profile')">Batal</button>
+      <button class="btn btn-primary" onclick="saveProfileEdits()">Simpan Profil</button>
+    </div>
+  </div>
+</div>
